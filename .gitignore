@@ -1,0 +1,21 @@
+# Gradle cache & build outputs
+.gradle/
+build/
+app/build/
+*.apk
+*.aab
+
+# Local device & SDK properties (Contains local paths)
+local.properties
+
+# Android Studio / IntelliJ IDE files
+.idea/
+*.iml
+.shelf/
+android.iml
+.cxx/
+captures/
+
+# OS specific files
+.DS_Store
+Thumbs.db

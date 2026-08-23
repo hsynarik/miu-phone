@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#050510">
+
+    <!-- ── CONNECTION UI ─────────────────────────────────────────────────── -->
+    <LinearLayout
+        android:id="@+id/layoutConnect"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="24dp">
+                
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🐾 Miu Controller"
+                android:textColor="#a855f7"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Robot IP Adresi"
+            android:textColor="#c4b5fd"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp"/>
+
+        <EditText
+            android:id="@+id/etIpAddress"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="#1a0f30"
+            android:textColor="#ffffff"
+            android:textColorHint="#4a3a6a"
+            android:textSize="18sp"
+            android:gravity="center"
+            android:hint="192.168.4.1"
+            android:inputType="textUri"
+            android:imeOptions="actionDone"
+            android:maxLines="1"/>
+
+        <Button
+            android:id="@+id/btnConnect"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:text="Bağlan"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#ffffff"
+            android:backgroundTint="#7c3aed"/>
+            
+         <TextView
+            android:id="@+id/tvConnectError"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text=""
+            android:textColor="#f87171"
+            android:textSize="14sp"
+            android:gravity="center"/>
+
+    </LinearLayout>
+
+    <!-- ── WEBVIEW ───────────────────────────────────────────────────────── -->
+    <WebView
+        android:id="@+id/webView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- ── CAMERA UI ─────────────────────────────────────────────────────── -->
+    <androidx.camera.view.PreviewView
+        android:id="@+id/viewFinder"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+        
+    <TextView
+        android:id="@+id/tvCaptureFlash"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#99FFFFFF"
+        android:visibility="gone" />
+
+    <!-- A floating button to toggle camera -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btnCameraToggle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:visibility="gone"
+        android:contentDescription="Toggle Camera"
+        android:src="@android:drawable/ic_menu_camera"
+        android:backgroundTint="#7c3aed"
+        android:tint="#ffffff" />
+
+    <!-- A floating button to switch camera front/back -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btnCameraSwitch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="16dp"
+        android:visibility="gone"
+        android:contentDescription="Switch Camera"
+        android:src="@android:drawable/stat_notify_sync"
+        android:backgroundTint="#10b981"
+        android:tint="#ffffff" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_gravity="bottom|start"
+        android:layout_marginBottom="16dp"
+        android:layout_marginStart="16dp"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/tvBtStatusMain"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:background="#f87171"
+            android:visibility="gone"/>
+
+        <TextView
+            android:id="@+id/tvBtCommandStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text=""
+            android:textColor="#ffffff"
+            android:textSize="12sp"
+            android:visibility="gone"/>
+    </LinearLayout>
+
+    <!-- A floating button for Voice Assistant -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btnVoiceCommand"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center"
+        android:layout_margin="16dp"
+        android:visibility="gone"
+        android:contentDescription="Voice Command"
+        android:src="@android:drawable/ic_btn_speak_now"
+        android:backgroundTint="#3b82f6"
+        android:tint="#ffffff" />
+
+    <!-- A floating button for Party Mode -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btnPartyToggle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="16dp"
+        android:visibility="gone"
+        android:contentDescription="Toggle Party Mode"
+        android:src="@android:drawable/ic_media_play"
+        android:backgroundTint="#ec4899"
+        android:tint="#ffffff" />
+
+    <!-- DICE RESULT OVERLAY -->
+    <TextView
+        android:id="@+id/tvDiceResult"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_margin="24dp"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#ffffff"
+        android:background="#88000000"
+        android:padding="12dp"
+        android:visibility="gone" />
+
+    <!-- AR HUD OVERLAY -->
+    <LinearLayout
+        android:id="@+id/layoutHud"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:background="#66000000"
+        android:padding="16dp">
+        <TextView
+            android:id="@+id/tvHudBattery"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#10b981"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:text="🔋 Pil: --%" />
+        <TextView
+            android:id="@+id/tvHudHunger"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#f59e0b"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginTop="4dp"
+            android:text="🍖 Açlık: --%" />
+        <TextView
+            android:id="@+id/tvHudLove"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#ec4899"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginTop="4dp"
+            android:text="💖 Sevgi: --%" />
+        <TextView
+            android:id="@+id/tvHudMood"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#3b82f6"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginTop="4dp"
+            android:text="🎭 Mod: --" />
+    </LinearLayout>
+
+</FrameLayout>
