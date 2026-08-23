@@ -5,6 +5,10 @@
 ![CameraX](https://img.shields.io/badge/Camera-CameraX-blue)
 ![WearOS](https://img.shields.io/badge/Sync-WearOS%20DataLayer-orange)
 
+<p align="center">
+  <img src="preview.jpg" alt="Miu Phone Preview" width="100%" />
+</p>
+
 An interactive Android companion app for the **Miu Robot Ecosystem**. Integrates phone hardware sensors (gyroscope, accelerometer, microphone, camera, telephony) directly into the robot's physical behaviors in real time.
 
 ---
